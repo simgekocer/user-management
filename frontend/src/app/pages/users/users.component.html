@@ -16,11 +16,123 @@
     <div class="content-header">
       <div>
         <h2>Kullanıcı Listesi</h2>
-        <p>Sistemde kayıtlı kullanıcıları görüntüleyebilirsiniz.</p>
+        <p>Sistemde kayıtlı kullanıcıları görüntüleyebilir ve yönetebilirsiniz.</p>
       </div>
 
-      <button type="button" class="refresh-button" (click)="loadUsers()">Listeyi Yenile</button>
+      <div class="header-actions">
+        <button type="button" class="refresh-button" (click)="loadUsers()">Listeyi Yenile</button>
+
+        <button type="button" class="primary-button" (click)="openCreateForm()">
+          Yeni Kullanıcı Ekle
+        </button>
+      </div>
     </div>
+
+    @if (isFormVisible) {
+      <section class="form-card">
+        <div class="form-header">
+          <div>
+            <h3>
+              {{ isEditMode ? 'Kullanıcıyı Güncelle' : 'Yeni Kullanıcı Ekle' }}
+            </h3>
+
+            <p>
+              {{
+                isEditMode
+                  ? 'Kullanıcı bilgilerini güncelleyin.'
+                  : 'Yeni kullanıcı bilgilerini girin.'
+              }}
+            </p>
+          </div>
+
+          <button type="button" class="close-button" (click)="cancelForm()">Kapat</button>
+        </div>
+
+        <form [formGroup]="userForm" (ngSubmit)="onSubmit()">
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="username">Kullanıcı adı</label>
+
+              <input
+                id="username"
+                type="text"
+                formControlName="username"
+                placeholder="Kullanıcı adını girin"
+              />
+
+              @if (userForm.controls.username.touched && userForm.controls.username.invalid) {
+                <small class="field-error"> Kullanıcı adı zorunludur. </small>
+              }
+            </div>
+
+            <div class="form-group">
+              <label for="fullName">Ad soyad</label>
+
+              <input
+                id="fullName"
+                type="text"
+                formControlName="fullName"
+                placeholder="Ad soyad bilgisini girin"
+              />
+
+              @if (userForm.controls.fullName.touched && userForm.controls.fullName.invalid) {
+                <small class="field-error"> Ad soyad alanı zorunludur. </small>
+              }
+            </div>
+
+            <div class="form-group">
+              <label for="role">Rol</label>
+
+              <select id="role" formControlName="role">
+                <option value="standard">Standard</option>
+                <option value="admin">Admin</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="password">
+                Şifre
+                @if (isEditMode) {
+                  <span class="optional-text"> — değiştirmek istemiyorsanız boş bırakın </span>
+                }
+              </label>
+
+              <input
+                id="password"
+                type="password"
+                formControlName="password"
+                placeholder="En az 6 karakter"
+                autocomplete="new-password"
+              />
+
+              @if (userForm.controls.password.touched && userForm.controls.password.invalid) {
+                <small class="field-error"> Şifre en az 6 karakter olmalıdır. </small>
+              }
+            </div>
+          </div>
+
+          @if (formErrorMessage) {
+            <div class="error-message" role="alert">
+              {{ formErrorMessage }}
+            </div>
+          }
+
+          <div class="form-actions">
+            <button type="button" class="secondary-button" (click)="cancelForm()">İptal</button>
+
+            <button type="submit" class="primary-button" [disabled]="isSaving">
+              @if (isSaving) {
+                Kaydediliyor...
+              } @else if (isEditMode) {
+                Değişiklikleri Kaydet
+              } @else {
+                Kullanıcı Ekle
+              }
+            </button>
+          </div>
+        </form>
+      </section>
+    }
 
     @if (isLoading) {
       <div class="state-message">Kullanıcılar yükleniyor...</div>
@@ -41,6 +153,7 @@
               <th>Rol</th>
               <th>Oluşturulma Tarihi</th>
               <th>Son Güncelleme</th>
+              <th>İşlemler</th>
             </tr>
           </thead>
 
@@ -57,6 +170,17 @@
                 </td>
                 <td>{{ user.createdAt }}</td>
                 <td>{{ user.updatedAt }}</td>
+                <td>
+                  <div class="row-actions">
+                    <button type="button" class="edit-button" (click)="openEditForm(user)">
+                      Düzenle
+                    </button>
+
+                    <button type="button" class="delete-button" (click)="deleteUser(user)">
+                      Sil
+                    </button>
+                  </div>
+                </td>
               </tr>
             }
           </tbody>
