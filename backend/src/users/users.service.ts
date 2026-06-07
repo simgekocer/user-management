@@ -7,6 +7,7 @@ import { InjectRepository } from '@nestjs/typeorm';
 import * as bcrypt from 'bcrypt';
 import { Repository } from 'typeorm';
 import { CreateUserDto } from './dto/create-user.dto';
+import { UpdateUserDto } from './dto/update-user.dto';
 import { User } from './entities/user.entity';
 
 @Injectable()
@@ -70,5 +71,40 @@ export class UsersService {
     }
 
     return user;
+  }
+
+  async update(
+    id: number,
+    updateUserDto: UpdateUserDto,
+  ): Promise<Omit<User, 'password'>> {
+    const user = await this.usersRepository.findOneBy({ id });
+
+    if (!user) {
+      throw new NotFoundException('User not found');
+    }
+
+    if (updateUserDto.username && updateUserDto.username !== user.username) {
+      const existingUser = await this.usersRepository.findOneBy({
+        username: updateUserDto.username,
+      });
+
+      if (existingUser) {
+        throw new ConflictException('Username is already in use');
+      }
+    }
+
+    const updatedValues: Partial<User> = {
+      ...updateUserDto,
+    };
+
+    if (updateUserDto.password) {
+      updatedValues.password = await bcrypt.hash(updateUserDto.password, 10);
+    }
+
+    Object.assign(user, updatedValues);
+
+    await this.usersRepository.save(user);
+
+    return this.findOne(id);
   }
 }
