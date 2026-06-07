@@ -1,0 +1,55 @@
+:host {
+  display: block;
+}
+
+.forbidden-page {
+  display: flex;
+  min-height: 100vh;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background:
+    radial-gradient(circle at top left, rgba(239, 223, 30, 0.18), transparent 34%),
+    linear-gradient(135deg, #101820 0%, #1d2731 100%);
+}
+
+.forbidden-card {
+  width: 100%;
+  max-width: 560px;
+  padding: 36px;
+  border-radius: 20px;
+  background: #ffffff;
+  text-align: center;
+  box-shadow: 0 22px 60px rgba(0, 0, 0, 0.28);
+
+  h1 {
+    margin: 0;
+    color: #20252b;
+    font-size: 28px;
+    line-height: 1.25;
+  }
+
+  p {
+    color: #667085;
+    line-height: 1.6;
+  }
+
+  button {
+    margin-top: 10px;
+    padding: 13px 18px;
+    border: 0;
+    border-radius: 10px;
+    background: #efdf1e;
+    color: #20252b;
+    cursor: pointer;
+    font: inherit;
+    font-weight: 800;
+  }
+}
+
+.status-code {
+  margin: 0 0 12px;
+  color: #b42318 !important;
+  font-size: 44px;
+  font-weight: 800;
+}
