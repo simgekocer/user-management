@@ -1,4 +1,67 @@
 <div class="users-page">
-  <h1>Kullanıcı Yönetimi</h1>
-  <p>Giriş işlemi başarılı. Kullanıcı listesi sonraki adımda eklenecek.</p>
+  <header class="page-header">
+    <div>
+      <p class="eyebrow">Renault Case Study</p>
+      <h1>Kullanıcı Yönetimi</h1>
+
+      @if (currentUser) {
+        <p class="welcome-text">Hoş geldiniz, {{ currentUser.fullName }}</p>
+      }
+    </div>
+
+    <button type="button" class="logout-button" (click)="logout()">Çıkış Yap</button>
+  </header>
+
+  <main class="content-card">
+    <div class="content-header">
+      <div>
+        <h2>Kullanıcı Listesi</h2>
+        <p>Sistemde kayıtlı kullanıcıları görüntüleyebilirsiniz.</p>
+      </div>
+
+      <button type="button" class="refresh-button" (click)="loadUsers()">Listeyi Yenile</button>
+    </div>
+
+    @if (isLoading) {
+      <div class="state-message">Kullanıcılar yükleniyor...</div>
+    } @else if (errorMessage) {
+      <div class="error-message" role="alert">
+        {{ errorMessage }}
+      </div>
+    } @else if (users.length === 0) {
+      <div class="state-message">Henüz kayıtlı kullanıcı bulunmuyor.</div>
+    } @else {
+      <div class="table-wrapper">
+        <table>
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Kullanıcı Adı</th>
+              <th>Ad Soyad</th>
+              <th>Rol</th>
+              <th>Oluşturulma Tarihi</th>
+              <th>Son Güncelleme</th>
+            </tr>
+          </thead>
+
+          <tbody>
+            @for (user of users; track user.id) {
+              <tr>
+                <td>{{ user.id }}</td>
+                <td>{{ user.username }}</td>
+                <td>{{ user.fullName }}</td>
+                <td>
+                  <span class="role-badge" [class.admin-role]="user.role === 'admin'">
+                    {{ user.role === 'admin' ? 'Admin' : 'Standard' }}
+                  </span>
+                </td>
+                <td>{{ user.createdAt }}</td>
+                <td>{{ user.updatedAt }}</td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    }
+  </main>
 </div>
