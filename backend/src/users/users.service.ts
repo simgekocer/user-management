@@ -107,4 +107,12 @@ export class UsersService {
 
     return this.findOne(id);
   }
+
+  async remove(id: number): Promise<void> {
+    const result = await this.usersRepository.delete(id);
+
+    if (result.affected === 0) {
+      throw new NotFoundException('User not found');
+    }
+  }
 }
