@@ -115,4 +115,8 @@ export class UsersService {
       throw new NotFoundException('User not found');
     }
   }
+
+  async findByUsername(username: string): Promise<User | null> {
+    return this.usersRepository.findOneBy({ username });
+  }
 }
