@@ -1,0 +1,57 @@
+<div class="login-page">
+  <div class="login-card">
+    <div class="login-header">
+      <p class="eyebrow">Renault Case Study</p>
+      <h1>Kullanıcı Yönetim Sistemi</h1>
+      <p class="description">Devam etmek için kullanıcı adı ve şifrenizle giriş yapın.</p>
+    </div>
+
+    <form [formGroup]="loginForm" (ngSubmit)="onSubmit()">
+      <div class="form-group">
+        <label for="username">Kullanıcı adı</label>
+
+        <input
+          id="username"
+          type="text"
+          formControlName="username"
+          placeholder="Kullanıcı adınızı girin"
+          autocomplete="username"
+        />
+
+        @if (loginForm.controls.username.touched && loginForm.controls.username.invalid) {
+          <small class="field-error">Kullanıcı adı zorunludur.</small>
+        }
+      </div>
+
+      <div class="form-group">
+        <label for="password">Şifre</label>
+
+        <input
+          id="password"
+          type="password"
+          formControlName="password"
+          placeholder="Şifrenizi girin"
+          autocomplete="current-password"
+        />
+
+        @if (loginForm.controls.password.touched && loginForm.controls.password.invalid) {
+          <small class="field-error">Şifre zorunludur.</small>
+        }
+      </div>
+
+      @if (errorMessage) {
+        <div class="form-error" role="alert">
+          {{ errorMessage }}
+        </div>
+      }
+
+      <button type="submit" [disabled]="isLoading">
+        @if (isLoading) {
+          Giriş yapılıyor...
+        } @else {
+          Giriş Yap
+        }
+      </button>
+    </form>
+  </div>
+</div>
